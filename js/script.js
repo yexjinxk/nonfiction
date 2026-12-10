@@ -1,6 +1,17 @@
 $(function() {
+    // PC/모바일 구간이 바뀔 때만 다시 설정 (모바일 주소창 표시·숨김 같은 리사이즈에서 메뉴·탭 상태가 초기화되지 않게)
+    let currentMode = null;
+
     // 초기 이미지 설정
     handleResize();
+
+    // 키보드(Tab)로 이동할 때만 포커스 표시, 마우스 클릭·터치 시에는 숨김 (styles/index.css 의 .kbd-nav)
+    $(document).on('keydown', function(e) {
+        if (e.key === 'Tab') $('html').addClass('kbd-nav');
+    });
+    $(document).on('mousedown touchstart', function() {
+        $('html').removeClass('kbd-nav');
+    });
 
     // 리사이즈 이벤트 핸들러 설정
     $(window).resize(function() {
@@ -8,8 +19,11 @@ $(function() {
     });
 
     function handleResize() {
-        const windowWidth = $(window).width();
-        if (windowWidth > 1280) {
+        // CSS 미디어쿼리(min-width:1281px)와 같은 기준 — $(window).width() 는 스크롤바를 빼서 1281~1295px 구간이 어긋남
+        const mode = window.matchMedia('(min-width:1281px)').matches ? 'desktop' : 'mobile';
+        if (mode === currentMode) return;
+        currentMode = mode;
+        if (mode === 'desktop') {
             setupDesktopMenu(); // 데스크탑 메뉴 설정
         } else {
             setupMobileMenu(); // 모바일 메뉴 설정
@@ -33,20 +47,11 @@ $(function() {
         $('.user').attr('src', './imgs/user_wh.png');
         $('.cart').attr('src', './imgs/cart_wh.png');
 
-        // 클릭 이벤트 설정
+        // PC 는 호버 메가메뉴(.inb-nav_pc)를 사용 — 클릭 시 모바일용 하위 목록(.depth2)이 펼쳐져 메가메뉴와 겹치지 않도록 이동만 막음
         $('.inb-nav > .depth1 > a').off('click').on('click', function (e) {
             e.preventDefault();
-            const $this = $(this);
-            const $depth2 = $this.next('.depth2');
-
-            // 슬라이드 토글
-            $depth2.slideToggle(300);
-            $this.parent().toggleClass('active');
-
-            // 다른 서브 메뉴 숨기기
-            $('.depth2').not($depth2).slideUp(300);
-            $('.depth1').not($this.parent()).removeClass('active');
         });
+        $('.depth1').removeClass('active');
 
         // 카테고리 클릭 이벤트 추가
         setupCategoryClickEvents();
@@ -84,7 +89,7 @@ $(function() {
         });
 
         // 카테고리 클릭 이벤트 설정
-        $('.category_list > li').on('click', function() { 
+        $('.category_list > li').off('click').on('click', function() { 
             $('.sec_best .swiper_cont').hide();
 
             // 클릭한 카테고리에 따라 해당 박스 보이기
