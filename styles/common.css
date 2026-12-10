@@ -1,4 +1,5 @@
 @import url('https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;0,900;1,300;1,400;1,700;1,900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700&display=swap');
 
 /* reset style */
 body, div, fieldset, h1, h2, h3, h4, ul, ol, li, dl, dt, dd, p{
@@ -59,7 +60,10 @@ h1, h2, h3, h4{
 h1{font-size: 24px;font-weight: 400;}
 h2{font-size: 18px;}
 
-section{margin: 0 10px;}
+/* 공통 좌우 여백 — 헤더·섹션이 함께 사용 (모바일·태블릿 20px = 푸터 기준, PC 는 index.css 에서 30px = sec_perfume 기준 / PC 메인 배너는 풀 너비 유지) */
+:root{--side-gap: 20px;}
+
+section{margin: 0 var(--side-gap);}
 
 #container{width: 100%;}
 .price{font-family: Noto Sans KR;font-size: 16px;}
@@ -73,27 +77,25 @@ section{margin: 0 10px;}
 /* scroll bar */
 .box::-webkit-scrollbar {
 background-color: #e0e0e0;
-height: 8px;
+height: 4px;
 }
 
 .box::-webkit-scrollbar-thumb {
 background-color: #808080;
 border-radius: 10px;
-background-clip: padding-box;
-border: 2px solid transparent;
 outline: none;
 } 
 
 .info_wrap{margin-top: 10px;}
 .info_wrap p{font-weight: bold;text-overflow: ellipsis;-webkit-line-clamp: 1;display: -webkit-box;-webkit-box-orient: vertical;overflow: hidden;}
-.info_wrap .product_note{display: flex;margin: 5px 0px;}
+.info_wrap .product_note{display: flex;flex-wrap: wrap;margin: 5px 0px;}
 .info_wrap .product_tit{display: flex;align-items: center;}
 .info_wrap .product_bottom{display: flex;align-items: center; justify-content: space-between;margin-top: 15px;}
 .box.small .info_wrap .product_bottom{margin-top: 10px;}
 .info_wrap .product_bottom .prd_btn{display: flex;align-items: center;margin-right: 10px;}
 .info_wrap .product_bottom .prd_btn li{margin: 3px;}
 .info_wrap .product_tit .volume{margin-left: 15px;color: #868686;font-size: 12px;font-family: Noto Sans KR;font-weight: 500;}
-.info_wrap .product_note li{color: #868686;font-size: 12px;position: relative;padding: 0 4px;}
+.info_wrap .product_note li{color: #868686;font-size: 12px;position: relative;padding: 0 4px;white-space: nowrap;}
 .info_wrap .product_note li:first-child{padding-left: 0px;}
 .info_wrap .product_note li::after{width: 1px;height: 8px;position: absolute;background: #868686;content: '';top: 30%;right: 0;opacity: 30%;}
 .info_wrap .product_note li:last-child::after{display: none;}
